@@ -246,8 +246,8 @@ function render() {
 
   audios.forEach(item => {
 
-    const url = URL.createObjectURL(item.blob);
-    objectUrls.push(url);
+    const url = item.url || URL.createObjectURL(item.blob);
+    if (!item.url) objectUrls.push(url);
 
     const el = document.createElement('article');
 
@@ -283,8 +283,8 @@ function render() {
 
   images.forEach(item => {
 
-    const url = URL.createObjectURL(item.blob);
-    objectUrls.push(url);
+    const url = item.url || URL.createObjectURL(item.blob);
+    if (!item.url) objectUrls.push(url);
 
     const el = document.createElement('article');
 
@@ -302,31 +302,302 @@ function render() {
 
 }
 
-// راه‌اندازی سایت و بارگذاری اطلاعات قبلی
+// فهرست فایل‌های موجود در پوشه files مخزن GitHub
+const repositoryFiles = [
+  {
+    "type": "image",
+    "name": "اغازم کربلا",
+    "fileName": "اغازم کربلا.jpg",
+    "url": "./files/اغازم کربلا.jpg"
+  },
+  {
+    "type": "audio",
+    "name": "ای قرار من",
+    "fileName": "ای قرار من.mp3",
+    "url": "./files/ای قرار من.mp3"
+  },
+  {
+    "type": "image",
+    "name": "تبار علی",
+    "fileName": "تبار علی.jpg",
+    "url": "./files/تبار علی.jpg"
+  },
+  {
+    "type": "audio",
+    "name": "تقدیر بسته به امداد علی 320",
+    "fileName": "تقدیر بسته به امداد علی 320.mp3",
+    "url": "./files/تقدیر بسته به امداد علی 320.mp3"
+  },
+  {
+    "type": "image",
+    "name": "دل مجنون",
+    "fileName": "دل مجنون.jpg",
+    "url": "./files/دل مجنون.jpg"
+  },
+  {
+    "type": "image",
+    "name": "دل و مجنون",
+    "fileName": "دل و مجنون.jpg",
+    "url": "./files/دل و مجنون.jpg"
+  },
+  {
+    "type": "audio",
+    "name": "دلم گرفته کربلا 320",
+    "fileName": "دلم گرفته کربلا 320.mp3",
+    "url": "./files/دلم گرفته کربلا 320.mp3"
+  },
+  {
+    "type": "image",
+    "name": "ذکر جهانی",
+    "fileName": "ذکر جهانی.jpg",
+    "url": "./files/ذکر جهانی.jpg"
+  },
+  {
+    "type": "image",
+    "name": "روی قبرم بنویسید یاحسین",
+    "fileName": "روی قبرم بنویسید یاحسین.jpg",
+    "url": "./files/روی قبرم بنویسید یاحسین.jpg"
+  },
+  {
+    "type": "image",
+    "name": "زاهد در دنیا",
+    "fileName": "زاهد در دنیا.jpg",
+    "url": "./files/زاهد در دنیا.jpg"
+  },
+  {
+    "type": "image",
+    "name": "زده دنیا باز گره به کارم",
+    "fileName": "زده دنیا باز گره به کارم.webp",
+    "url": "./files/زده دنیا باز گره به کارم.webp"
+  },
+  {
+    "type": "image",
+    "name": "سلام کربلا",
+    "fileName": "سلام کربلا.jpg",
+    "url": "./files/سلام کربلا.jpg"
+  },
+  {
+    "type": "image",
+    "name": "شکوه قاسم",
+    "fileName": "شکوه قاسم.jpg",
+    "url": "./files/شکوه قاسم.jpg"
+  },
+  {
+    "type": "image",
+    "name": "عشق اباعبدالله",
+    "fileName": "عشق اباعبدالله.jpg",
+    "url": "./files/عشق اباعبدالله.jpg"
+  },
+  {
+    "type": "image",
+    "name": "غریبا وحیدا",
+    "fileName": "غریبا وحیدا.jpg",
+    "url": "./files/غریبا وحیدا.jpg"
+  },
+  {
+    "type": "image",
+    "name": "مشوق حسین",
+    "fileName": "مشوق حسین.jpg",
+    "url": "./files/مشوق حسین.jpg"
+  },
+  {
+    "type": "audio",
+    "name": "معشوق ندیدم 320",
+    "fileName": "معشوق ندیدم 320.mp3",
+    "url": "./files/معشوق ندیدم 320.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "منم و حسرت",
+    "fileName": "منم و حسرت.mp3",
+    "url": "./files/منم و حسرت.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ تبار علی",
+    "fileName": "نماهنگ تبار علی.mp3",
+    "url": "./files/نماهنگ تبار علی.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ دل مجنون2",
+    "fileName": "نماهنگ دل مجنون2.mp3",
+    "url": "./files/نماهنگ دل مجنون2.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ دلبرم 320",
+    "fileName": "نماهنگ دلبرم 320.mp3",
+    "url": "./files/نماهنگ دلبرم 320.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ دلشوره اربعین",
+    "fileName": "نماهنگ دلشوره اربعین.mp3",
+    "url": "./files/نماهنگ دلشوره اربعین.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ زاهد در دنیا 320",
+    "fileName": "نماهنگ زاهد در دنیا 320.mp3",
+    "url": "./files/نماهنگ زاهد در دنیا 320.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ زندگی",
+    "fileName": "نماهنگ زندگی.mp3",
+    "url": "./files/نماهنگ زندگی.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ سنگ کربلا",
+    "fileName": "نماهنگ سنگ کربلا.mp3",
+    "url": "./files/نماهنگ سنگ کربلا.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ فراموش نمیکنی",
+    "fileName": "نماهنگ فراموش نمیکنی.mp3",
+    "url": "./files/نماهنگ فراموش نمیکنی.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ لیلا و مجنون",
+    "fileName": "نماهنگ لیلا و مجنون.mp3",
+    "url": "./files/نماهنگ لیلا و مجنون.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ لیلای من 320",
+    "fileName": "نماهنگ لیلای من 320.mp3",
+    "url": "./files/نماهنگ لیلای من 320.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ مولانا حیدر 320",
+    "fileName": "نماهنگ مولانا حیدر 320.mp3",
+    "url": "./files/نماهنگ مولانا حیدر 320.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ ننه زهرا",
+    "fileName": "نماهنگ ننه زهرا.mp3",
+    "url": "./files/نماهنگ ننه زهرا.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ نور جلی",
+    "fileName": "نماهنگ نور جلی.mp3",
+    "url": "./files/نماهنگ نور جلی.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ کاروان حسین 320",
+    "fileName": "نماهنگ کاروان حسین 320.mp3",
+    "url": "./files/نماهنگ کاروان حسین 320.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ کوتاه نمی آییم",
+    "fileName": "نماهنگ کوتاه نمی آییم.mp3",
+    "url": "./files/نماهنگ کوتاه نمی آییم.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ کوهی از غم 320",
+    "fileName": "نماهنگ کوهی از غم 320.mp3",
+    "url": "./files/نماهنگ کوهی از غم 320.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ یا حسین یوماه",
+    "fileName": "نماهنگ یا حسین یوماه.mp3",
+    "url": "./files/نماهنگ یا حسین یوماه.mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ یار ابالفضل (1)",
+    "fileName": "نماهنگ یار ابالفضل (1).mp3",
+    "url": "./files/نماهنگ یار ابالفضل (1).mp3"
+  },
+  {
+    "type": "audio",
+    "name": "نماهنگ یار ابالفضل",
+    "fileName": "نماهنگ یار ابالفضل.mp3",
+    "url": "./files/نماهنگ یار ابالفضل.mp3"
+  },
+  {
+    "type": "image",
+    "name": "ننه زهرا",
+    "fileName": "ننه زهرا.jpg",
+    "url": "./files/ننه زهرا.jpg"
+  },
+  {
+    "type": "audio",
+    "name": "چقدر اسم قشنگت گریه داره",
+    "fileName": "چقدر اسم قشنگت گریه داره.mp3",
+    "url": "./files/چقدر اسم قشنگت گریه داره.mp3"
+  },
+  {
+    "type": "image",
+    "name": "گهواره",
+    "fileName": "گهواره.jpg",
+    "url": "./files/گهواره.jpg"
+  },
+  {
+    "type": "image",
+    "name": "یا ایلیا علی",
+    "fileName": "یا ایلیا علی.jpg",
+    "url": "./files/یا ایلیا علی.jpg"
+  },
+  {
+    "type": "image",
+    "name": "یاحسین",
+    "fileName": "یاحسین.jpg",
+    "url": "./files/یاحسین.jpg"
+  },
+  {
+    "type": "image",
+    "name": "یاحسین",
+    "fileName": "یاحسین.png",
+    "url": "./files/یاحسین.png"
+  },
+  {
+    "type": "image",
+    "name": "یاعلی",
+    "fileName": "یاعلی.jpg",
+    "url": "./files/یاعلی.jpg"
+  }
+];
+
+
+// بارگذاری فایل‌های مخزن و حفظ آرشیو قبلی مرورگر
 async function init() {
+  const tracks = document.getElementById('tracks');
+  const photos = document.getElementById('photos');
 
   try {
+    const repositoryItems = repositoryFiles.map(file => ({
+      ...file,
+      url: './files/' + encodeURIComponent(file.fileName)
+    }));
 
-    db = await openDatabase();
+    let browserItems = [];
+    try {
+      db = await openDatabase();
+      await migrateOldFiles();
+      browserItems = await getAllItems();
+    } catch (dbError) {
+      console.warn('آرشیو محلی مرورگر در دسترس نیست؛ فایل‌های مخزن همچنان نمایش داده می‌شوند.', dbError);
+    }
 
-    await migrateOldFiles();
-
-    items = await getAllItems();
-
+    items = [...repositoryItems, ...browserItems];
     render();
-
   } catch (error) {
-
     console.error(error);
-
-    document.getElementById('tracks').innerHTML =
-      '<div class="empty">بارگذاری آرشیو نوحه‌ها با مشکل مواجه شد.</div>';
-
-    document.getElementById('photos').innerHTML =
-      '<div class="empty">بارگذاری تصاویر با مشکل مواجه شد.</div>';
-
+    tracks.innerHTML = '<div class="empty">بارگذاری نوحه‌ها با مشکل مواجه شد.</div>';
+    photos.innerHTML = '<div class="empty">بارگذاری تصاویر با مشکل مواجه شد.</div>';
   }
-
 }
 
 init();
